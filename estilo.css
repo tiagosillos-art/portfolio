@@ -1,0 +1,55 @@
+:root {
+  color-scheme: light;
+  --papel: #f5f0e6;
+  --tinta: #1a2827;
+  --suave: #4b5954;
+  --linha: #aaa99c;
+  --estreito: 78rem;
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "DM Sans", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 1rem/1.6 var(--sans); }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: .22em; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+h1, h2, p, figure { margin: 0; }
+h1, h2 { font-family: var(--serif); font-weight: 400; line-height: .9; }
+h2 { font-size: clamp(3.3rem, 7vw, 7rem); }
+.moldura { width: min(var(--estreito), calc(100% - clamp(2rem, 10vw, 9rem))); margin-inline: auto; }
+.barra, .rodape { display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; padding-block: 1.25rem; }
+.barra { border-bottom: 1px solid var(--linha); }
+.assinatura { font: 400 2rem/1 var(--serif); text-decoration: none; }
+.barra nav { display: flex; gap: clamp(.8rem, 3vw, 2.25rem); }
+.barra nav a { text-decoration: none; }
+.barra nav a:hover, .obras a:hover, .estante a:hover { text-decoration: underline; }
+.abertura { display: grid; grid-template-columns: .84fr 1.16fr; align-items: center; gap: clamp(2rem, 6vw, 6rem); padding-block: clamp(2.5rem, 7vw, 7rem); }
+.introducao h1 { font-size: clamp(5rem, 11vw, 10.5rem); letter-spacing: -.035em; }
+.introducao p { max-width: 22rem; margin: 1.7rem 0; color: var(--suave); font-size: clamp(1rem, 2vw, 1.2rem); }
+.botao { display: inline-flex; gap: 1rem; padding: .65rem .9rem; border: 1px solid var(--tinta); text-decoration: none; }
+.botao:hover { color: var(--papel); background: var(--tinta); }
+.obra-principal img { width: 100%; height: auto; background: #172632; }
+.obra-principal figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem .8rem; margin-top: .65rem; color: var(--suave); font-size: .85rem; }
+.arte, .sobre { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.5rem, 7vw, 7rem); border-top: 1px solid var(--linha); padding-block: clamp(2.5rem, 6vw, 5.5rem); }
+.secao-intro p { max-width: 27rem; margin-top: 1.5rem; color: var(--suave); }
+.obras, .estante { list-style: none; padding: 0; margin: 0; }
+.obras li { border-bottom: 1px solid var(--linha); }
+.obras a { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 0; text-decoration: none; }
+.faixa-livros { background: #1a2827; color: var(--papel); }
+.livros { padding-block: clamp(2.5rem, 6vw, 5.5rem); }
+.livros p { margin-top: .9rem; }
+.estante { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(.9rem, 4vw, 4rem); margin-top: 2rem; }
+.estante a { display: block; text-decoration: none; }
+.estante img { width: 100%; aspect-ratio: 2 / 3; object-fit: contain; object-position: left bottom; }
+.estante span { display: block; padding-top: .75rem; line-height: 1.35; }
+.sobre p + p { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+.rodape { border-top: 1px solid var(--linha); font-size: .88rem; }
+
+@media (max-width: 44rem) {
+  .abertura, .arte, .sobre { grid-template-columns: 1fr; }
+  .introducao h1 br { display: none; }
+  .introducao h1 { font-size: clamp(3.9rem, 13vw, 6rem); }
+  .rodape { align-items: flex-start; flex-direction: column; gap: .3rem; }
+  .estante { grid-template-columns: repeat(2, 1fr); row-gap: 1.5rem; }
+}
